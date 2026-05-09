@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ping Pong 2D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gameCanvas"></canvas>
+<div id="ui">
+  <!-- MENU SCREEN -->
+  <div class="screen" id="menuScreen">
+    <div class="game-title">Ping Pong</div>
+    <div class="subtitle">2D Classic</div>
+    <div class="divider"></div>
+    <div class="diff-selector">
+      <button class="diff-btn" data-diff="easy">Easy</button>
+      <button class="diff-btn active" data-diff="medium">Medium</button>
+      <button class="diff-btn" data-diff="hard">Hard</button>
+    </div>
+    <div class="score-to">First to <span id="scoreToDisplay">7</span> points wins a set &bull; Best of 3 sets</div>
+    <div class="controls-grid">
+      <div class="control-col">
+        <div class="player-label" style="color:var(--primary)">Player 1</div>
+        <span class="key-badge">W</span> / <span class="key-badge">S</span>
+        <div class="control-label">Move Up / Down</div>
+      </div>
+      <div class="control-col">
+        <div class="player-label" style="color:var(--secondary)">Player 2 / AI</div>
+        <span class="key-badge">↑</span> / <span class="key-badge">↓</span>
+        <div class="control-label">Move Up / Down</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:0.6rem">
+      <button class="btn" id="pvpBtn">VS Player</button>
+      <button class="btn btn-secondary" id="pvaiBtn">VS Computer</button>
+    </div>
+    <div class="control-label"><span class="key-badge">P</span> Pause &nbsp;&bull;&nbsp; <span class="key-badge">R</span> Restart</div>
+  </div>
+
+  <!-- GAME OVER SCREEN -->
+  <div class="screen hidden" id="gameOverScreen">
+    <div class="result-text" id="resultText">Player 1 Wins!</div>
+    <div class="match-score" id="matchScore">2 – 1</div>
+    <div class="result-sub" id="resultSub">Congratulations!</div>
+    <div class="divider"></div>
+    <div style="display:flex;gap:1rem">
+      <button class="btn" id="rematchBtn">Rematch</button>
+      <button class="btn btn-secondary" id="menuBtn">Menu</button>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="score-block">
+      <div class="player-label" style="color:var(--primary)">Player 1</div>
+      <div class="score-value score-p1" id="score1">0</div>
+    </div>
+    <div class="hud-center">
+      <div class="win-dots" id="winDots1" style="justify-content:center"></div>
+      <div class="mode-badge" id="modeBadge">PvAI · Medium</div>
+      <div class="win-dots" id="winDots2" style="justify-content:center"></div>
+    </div>
+    <div class="score-block">
+      <div class="player-label" style="color:var(--secondary)" id="p2Label">Computer</div>
+      <div class="score-value score-p2" id="score2">0</div>
+    </div>
+  </div>
+  <div id="pause-banner">PAUSED</div>
+  <div id="debug"></div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
